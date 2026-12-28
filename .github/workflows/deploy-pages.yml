@@ -73,10 +73,15 @@ jobs:
         git worktree add -B gh-pages gh-pages "$start_point"
 
         cd gh-pages
+
+        # Replace the branch content with the freshly built books, published
+        # at the branch root: English at "/", Persian at "/fa/".
+        git rm -r --ignore-unmatch --quiet -- . > /dev/null 2>&1 || true
         rm -rf latest
-        mkdir latest
-        mv ../book/* ./latest
-        git add .
+        cp -r ../book/. .
+        touch .nojekyll
+
+        git add -A
         if ! git diff --cached --exit-code > /dev/null; then
           git commit -m "Render mdBook for $GITHUB_SHA"
           git push origin gh-pages
