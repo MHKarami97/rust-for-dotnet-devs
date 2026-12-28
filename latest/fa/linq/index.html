@@ -1,0 +1,586 @@
+<!DOCTYPE HTML>
+<html lang="fa" class="light sidebar-visible" dir="rtl">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>پرس‌وجوی یکپارچه (LINQ) - Rust for C#/.NET Developers</title>
+
+
+        <!-- Custom HTML head -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const rightButtons = document.querySelector('.right-buttons');
+                if (!rightButtons) {
+                    return;
+                }
+        
+                // Languages published by this book. English lives at the site root,
+                // every other language lives under /<code>/ (the mdBook convention
+                // used by the published multi-language deployments).
+                const languages = [
+                    { code: 'en', label: 'English' },
+                    { code: 'fa', label: 'فارسی' },
+                ];
+        
+                const items = languages
+                    .map((lang) => `<li role="none"><a class="theme" id="${lang.code}" href="#">${lang.label}</a></li>`)
+                    .join('');
+        
+                rightButtons.insertAdjacentHTML('afterbegin', `
+                    <button id="language-toggle" class="icon-button" type="button"
+                            title="Change language" aria-label="Change language"
+                            aria-haspopup="true" aria-expanded="false"
+                            aria-controls="language-list">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 21 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z"/></svg></span>
+                    </button>
+                    <ul id="language-list" class="theme-popup" aria-label="Languages" role="menu">
+                        ${items}
+                    </ul>
+                `);
+        
+                const language = document.documentElement.getAttribute('lang');
+                const langToggle = document.getElementById('language-toggle');
+                const langList = document.getElementById('language-list');
+                if (!langToggle || !langList) {
+                    return;
+                }
+        
+                langToggle.addEventListener('click', function () {
+                    langList.style.display = langList.style.display === 'block' ? 'none' : 'block';
+                });
+        
+                const selected = document.getElementById(language);
+                if (selected) {
+                    selected.classList.add('theme-selected');
+                }
+        
+                // The current page path: mdBook exposes the Markdown source path
+                // (for example "language/scalar-types.md"); the deployed page is the
+                // matching .html file.
+                const pathToRoot = '../';
+                const currentPage = 'linq/index.md'.replace(/\.md$/, '.html');
+                const rootPrefix = language === 'en' ? pathToRoot : pathToRoot + '../';
+        
+                const langAnchors = Array.from(langList.querySelectorAll('a'));
+                for (const anchor of langAnchors) {
+                    anchor.href = anchor.id === 'en'
+                        ? rootPrefix + currentPage
+                        : rootPrefix + anchor.id + '/' + currentPage;
+                }
+        
+                // Hide languages that have not been deployed (for example while
+                // previewing only one language locally). Only meaningful over
+                // http(s): HEAD requests fail for file:// pages.
+                if (location.protocol === 'http:' || location.protocol === 'https:') {
+                    for (const anchor of langAnchors) {
+                        fetch(anchor.href, { method: 'HEAD' })
+                            .then(function (response) {
+                                if (!response.ok) {
+                                    const li = anchor.closest('li');
+                                    if (li) {
+                                        li.style.display = 'none';
+                                    }
+                                }
+                            })
+                            .catch(function () {
+                                const li = anchor.closest('li');
+                                if (li) {
+                                    li.style.display = 'none';
+                                }
+                            });
+                    }
+                }
+            });
+        </script>
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../ferris.css">
+        <link rel="stylesheet" href="../vazirmatn.css">
+        <link rel="stylesheet" href="../language-picker.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Rust for C#/.NET Developers</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/microsoft/rust-for-dotnet-devs" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/microsoft/rust-for-dotnet-devs/edit/main/src/linq/index.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <span class=fa-svg id="git-edit-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M421.7 220.3l-11.3 11.3-22.6 22.6-205 205c-6.6 6.6-14.8 11.5-23.8 14.1L30.8 511c-8.4 2.5-17.5 .2-23.7-6.1S-1.5 489.7 1 481.2L38.7 353.1c2.6-9 7.5-17.2 14.1-23.8l205-205 22.6-22.6 11.3-11.3 33.9 33.9 62.1 62.1 33.9 33.9zM96 353.9l-9.3 9.3c-.9 .9-1.6 2.1-2 3.4l-25.3 86 86-25.3c1.3-.4 2.5-1.1 3.4-2l9.3-9.3H112c-8.8 0-16-7.2-16-16V353.9zM453.3 19.3l39.4 39.4c25 25 25 65.5 0 90.5l-14.5 14.5-22.6 22.6-11.3 11.3-33.9-33.9-62.1-62.1L314.3 67.7l11.3-11.3 22.6-22.6 14.5-14.5c25-25 65.5-25 90.5 0z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="پرسوجوی-یکپارچه-linq"><a class="header" href="#پرسوجوی-یکپارچه-linq">پرس‌وجوی یکپارچه (LINQ)</a></h1>
+<p>این بخش به LINQ در بافت و با هدف پرس‌وجو یا تبدیل دنباله‌ها (<code>IEnumerable</code>/<code>IEnumerable&lt;T&gt;</code>) و معمولاً مجموعه‌هایی مانند لیست‌ها، مجموعه‌ها و دیکشنری‌ها می‌پردازد.</p>
+<h2 id="ienumerablet"><a class="header" href="#ienumerablet"><code>IEnumerable&lt;T&gt;</code></a></h2>
+<p>معادل <code>IEnumerable&lt;T&gt;</code> در Rust <a href="https://doc.rust-lang.org/std/iter/trait.IntoIterator.html"><code>IntoIterator</code></a> است. همان‌طور که یک پیاده‌سازی از <code>IEnumerable&lt;T&gt;.GetEnumerator()</code> در .NET یک <code>IEnumerator&lt;T&gt;</code> برمی‌گرداند، یک پیاده‌سازی از <code>IntoIterator::into_iter</code> نیز یک <a href="https://doc.rust-lang.org/core/iter/trait.Iterator.html"><code>Iterator</code></a> برمی‌گرداند. با این حال، وقتی زمان پیمایش آیتم‌های یک ظرف فرا می‌رسد که پشتیبانی از پیمایش را از طریق این نوع‌ها اعلام می‌کند، هر دو زبان شکر دستوری به‌صورت ساختارهای حلقه‌ای برای پیمایش‌پذیرها ارائه می‌دهند. در C#، <code>foreach</code> وجود دارد:</p>
+<pre><code class="language-csharp">using System;
+using System.Text;
+
+var values = new[] { 1, 2, 3, 4, 5 };
+var output = new StringBuilder();
+
+foreach (var value in values)
+{
+    if (output.Length &gt; 0)
+        output.Append(", ");
+    output.Append(value);
+}
+
+Console.Write(output); // Prints: 1, 2, 3, 4, 5
+</code></pre>
+<p>در Rust، معادل آن به‌سادگی <code>for</code> است:</p>
+<pre><code class="language-rust">use std::fmt::Write;
+
+fn main() {
+    let values = [1, 2, 3, 4, 5];
+    let mut output = String::new();
+
+    for value in values {
+        if output.len() &gt; 0 {
+            output.push_str(", ");
+        }
+        // ! discard/ignore any write error
+        _ = write!(output, "{value}");
+    }
+
+    println!("{output}");  // Prints: 1, 2, 3, 4, 5
+}</code></pre>
+<p>حلقه‌ی <code>for</code> روی یک پیمایش‌پذیر اساساً به شکل زیر desugar می‌شود:</p>
+<pre><code class="language-rust">use std::fmt::Write;
+
+fn main() {
+    let values = [1, 2, 3, 4, 5];
+    let mut output = String::new();
+
+    let mut iter = values.into_iter();      // get iterator
+    while let Some(value) = iter.next() {   // loop as long as there are more items
+        if output.len() &gt; 0 {
+            output.push_str(", ");
+        }
+        _ = write!(output, "{value}");
+    }
+
+    println!("{output}");
+}</code></pre>
+<p>قواعد مالکیت و شرایط رقابتی داده‌ی Rust بر همه‌ی نمونه‌ها و داده‌ها اعمال می‌شود و پیمایش نیز از این قاعده مستثنا نیست. بنابراین، هرچند حلقه‌زدن روی یک آرایه ممکن است سرراست و بسیار شبیه C# به نظر برسد، هنگام نیاز به پیمایش بیش از یک‌بارِ همان مجموعه/پیمایش‌پذیر باید به مالکیت توجه داشت. مثال زیر لیست اعداد صحیح را دو بار پیمایش می‌کند؛ یک بار برای چاپ مجموع آن‌ها و بار دیگر برای تعیین و چاپ بزرگ‌ترین عدد صحیح:</p>
+<pre><code class="language-rust">fn main() {
+    let values = vec![1, 2, 3, 4, 5];
+
+    // sum all values
+
+    let mut sum = 0;
+    for value in values {
+        sum += value;
+    }
+    println!("sum = {sum}");
+
+    // determine maximum value
+
+    let mut max = None;
+    for value in values {
+        if let Some(some_max) = max { // if max is defined
+            if value &gt; some_max {     // and value is greater
+                max = Some(value)     // then note that new max
+            }
+        } else {                      // max is undefined when iteration starts
+            max = Some(value)         // so set it to the first value
+        }
+    }
+    println!("max = {max:?}");
+}</code></pre>
+<p>با این حال، کد بالا به دلیل تفاوتی ظریف توسط کامپایلر رد می‌شود: <code>values</code> از یک آرایه به <a href="https://doc.rust-lang.org/stable/std/vec/struct.Vec.html"><code>Vec&lt;int&gt;</code></a>، یک <em>بردار</em>، تغییر یافته است که نوع Rust برای آرایه‌های قابل رشد است (مانند <code>List&lt;T&gt;</code> در .NET). نخستین پیمایش <code>values</code> در حین جمع‌شدن اعداد صحیح، در نهایت هر مقدار را <em>مصرف</em> می‌کند. به بیان دیگر، مالکیت <em>هر آیتم</em> در بردار به متغیر پیمایش حلقه یعنی <code>value</code> منتقل می‌شود. چون <code>value</code> در پایان هر تکرار حلقه از حوزه خارج می‌شود، نمونه‌ای که مالک آن است رها (drop) می‌شود. اگر <code>values</code> بردارِ داده‌ای تخصیص‌یافته در هپ بود، حافظه‌ی هپ پشتیبان هر آیتم هنگام حرکت حلقه به آیتم بعدی آزاد می‌شد. برای رفع مشکل، باید پیمایش روی ارجاع‌های <em>اشتراکی</em> را از طریق <code>&amp;values</code> در حلقه‌ی <code>for</code> درخواست کرد. در نتیجه، <code>value</code> به‌جای گرفتن مالکیت، به یک ارجاع اشتراکی به یک آیتم تبدیل می‌شود.</p>
+<p>در زیر نسخه‌ی به‌روزشده‌ی مثال قبلی آمده است که کامپایل می‌شود. راه‌حل این است که به‌سادگی در هر یک از حلقه‌های <code>for</code>، <code>values</code> را با <code>&amp;values</code> جایگزین کنید.</p>
+<pre><code class="language-rust">fn main() {
+    let values = vec![1, 2, 3, 4, 5];
+
+    // sum all values
+
+    let mut sum = 0;
+    for value in &amp;values {
+        sum += value;
+    }
+    println!("sum = {sum}");
+
+    // determine maximum value
+
+    let mut max = None;
+    for value in &amp;values {
+        if let Some(some_max) = max { // if max is defined
+            if value &gt; some_max {     // and value is greater
+                max = Some(value)     // then note that new max
+            }
+        } else {                      // max is undefined when iteration starts
+            max = Some(value)         // so set it to the first value
+        }
+    }
+    println!("max = {max:?}");
+}</code></pre>
+<p>مالکیت و رهاسازی را می‌توان حتی وقتی <code>values</code> به‌جای بردار یک آرایه است نیز در عمل دید. فقط حلقه‌ی جمع‌زدن از مثال بالا را روی آرایه‌ای از ساختاری که یک عدد صحیح را دربر می‌گیرد در نظر بگیرید:</p>
+<pre><code class="language-rust">#[derive(Debug)]
+struct Int(i32);
+
+impl Drop for Int {
+    fn drop(&amp;mut self) {
+        println!("{:?} dropped", self)
+    }
+}
+
+fn main() {
+    let values = [Int(1), Int(2), Int(3), Int(4), Int(5)];
+    let mut sum = 0;
+
+    for value in values {
+        println!("value = {:?}", value);
+        sum += value.0;
+    }
+
+    println!("sum = {sum}");
+}</code></pre>
+<p><code>Int</code> خصیصه‌ی <code>Drop</code> را پیاده‌سازی می‌کند تا هنگام رها شدن یک نمونه پیامی چاپ شود. اجرای کد بالا این را چاپ می‌کند:</p>
+<pre><code>value = Int(1)
+Int(1) dropped
+value = Int(2)
+Int(2) dropped
+value = Int(3)
+Int(3) dropped
+value = Int(4)
+Int(4) dropped
+value = Int(5)
+Int(5) dropped
+sum = 15
+</code></pre>
+<p>واضح است که هر مقدار در حین اجرای حلقه گرفته و رها می‌شود. پس از کامل‌شدن حلقه، مجموع چاپ می‌شود. اگر <code>values</code> در حلقه‌ی <code>for</code> به‌جای آن به <code>&amp;values</code> تغییر کند، به این صورت:</p>
+<pre><code class="language-rust">for value in &amp;values {
+    // ...
+}</code></pre>
+<p>آنگاه خروجی برنامه به‌طور بنیادی تغییر می‌کند:</p>
+<pre><code>value = Int(1)
+value = Int(2)
+value = Int(3)
+value = Int(4)
+value = Int(5)
+sum = 15
+Int(1) dropped
+Int(2) dropped
+Int(3) dropped
+Int(4) dropped
+Int(5) dropped
+</code></pre>
+<p>این بار، مقادیر در حین حلقه گرفته می‌شوند اما رها نمی‌شوند، چون هر آیتم به مالکیت متغیر حلقه‌ی پیمایش درنمی‌آید. مجموع پس از پایان حلقه چاپ می‌شود. در نهایت، وقتی آرایه‌ی <code>values</code> که هنوز مالک همه‌ی نمونه‌های <code>Int</code> است در پایان <code>main</code> از حوزه خارج می‌شود، رها شدن آن به‌نوبه‌ی خود همه‌ی نمونه‌های <code>Int</code> را رها می‌کند.</p>
+<p>این مثال‌ها نشان می‌دهند که هرچند پیمایش انواع مجموعه ممکن است تشابه‌های زیادی بین Rust و C# داشته باشد — از ساختارهای حلقه‌ای تا انتزاع‌های پیمایش — هنوز تفاوت‌های ظریفی در رابطه با مالکیت وجود دارد که می‌تواند در برخی موارد به رد شدن کد توسط کامپایلر منجر شود.</p>
+<p>همچنین ببینید:</p>
+<ul>
+<li><a href="https://doc.rust-lang.org/std/iter/index.html">تکرارگر (iterator)</a></li>
+<li><a href="https://doc.rust-lang.org/std/iter/index.html#iterating-by-reference">پیمایش با ارجاع</a></li>
+</ul>
+<h2 id="عملگرها"><a class="header" href="#عملگرها">عملگرها</a></h2>
+<p><em>عملگرها</em> در LINQ به شکل متدهای الحاقی C# پیاده‌سازی می‌شوند که می‌توان آن‌ها را به هم زنجیره کرد تا مجموعه‌ای از عملیات را بسازند، که رایج‌ترین آن‌ها یک پرس‌وجو روی نوعی منبع داده را تشکیل می‌دهند. C# همچنین یک <em>نحو پرس‌وجو</em> با الهام از SQL ارائه می‌دهد با بندهایی مانند <code>from</code>، <code>where</code>، <code>select</code>، <code>join</code> و دیگران که می‌تواند جایگزین یا مکملی برای زنجیره‌کردن متدها باشد. بسیاری از حلقه‌های امری را می‌توان به‌صورت پرس‌وجوهای بسیار بیان‌گرتر و ترکیب‌پذیرتر در LINQ بازنویسی کرد.</p>
+<p>Rust چیزی شبیه نحو پرس‌وجوی C# ارائه نمی‌دهد. این زبان متدهایی دارد که در ادبیات Rust <em><a href="https://doc.rust-lang.org/std/iter/index.html#adapters">آداپترها</a></em> نامیده می‌شوند و روی انواع پیمایش‌پذیر تعریف شده‌اند و بنابراین مستقیماً با زنجیره‌کردن متدها در C# قابل مقایسه‌اند. با این حال، هرچند بازنویسی یک حلقه‌ی امری به کد LINQ در C# اغلب از نظر بیان‌گری، استحکام و ترکیب‌پذیری سودمند است، اما با کارایی معاوضه دارد. حلقه‌های امری محاسبات‌محور <em>معمولاً</em> سریع‌تر اجرا می‌شوند، زیرا می‌توان آن‌ها را با کامپایلر JIT بهینه کرد و ارسال‌های مجازی یا فراخوانی‌های غیرمستقیم تابع کمتری رخ می‌دهد. نکته‌ی شگفت‌آور در Rust این است که بین انتخاب زنجیره‌ی متدها روی انتزاعی مانند تکرارگر و نوشتن دستی یک حلقه‌ی امری، معاوضه‌ی کارایی وجود ندارد. بنابراین دیدن حالت اول در کد بسیار رایج‌تر است.</p>
+<p>جدول زیر رایج‌ترین متدهای LINQ و معادل‌های تقریبی آن‌ها در Rust را فهرست می‌کند.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>.NET</th><th>Rust</th><th>یادداشت</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Aggregate</code></td><td><code>reduce</code></td><td>به یادداشت ۱ مراجعه کنید.</td></tr>
+<tr><td><code>Aggregate</code></td><td><code>fold</code></td><td>به یادداشت ۱ مراجعه کنید.</td></tr>
+<tr><td><code>All</code></td><td><code>all</code></td><td></td></tr>
+<tr><td><code>Any</code></td><td><code>any</code></td><td></td></tr>
+<tr><td><code>Concat</code></td><td><code>chain</code></td><td></td></tr>
+<tr><td><code>Count</code></td><td><code>count</code></td><td></td></tr>
+<tr><td><code>ElementAt</code></td><td><code>nth</code></td><td></td></tr>
+<tr><td><code>GroupBy</code></td><td>-</td><td></td></tr>
+<tr><td><code>Last</code></td><td><code>last</code></td><td></td></tr>
+<tr><td><code>Max</code></td><td><code>max</code></td><td></td></tr>
+<tr><td><code>Max</code></td><td><code>max_by</code></td><td></td></tr>
+<tr><td><code>MaxBy</code></td><td><code>max_by_key</code></td><td></td></tr>
+<tr><td><code>Min</code></td><td><code>min</code></td><td></td></tr>
+<tr><td><code>Min</code></td><td><code>min_by</code></td><td></td></tr>
+<tr><td><code>MinBy</code></td><td><code>min_by_key</code></td><td></td></tr>
+<tr><td><code>Reverse</code></td><td><code>rev</code></td><td></td></tr>
+<tr><td><code>Select</code></td><td><code>map</code></td><td></td></tr>
+<tr><td><code>Select</code></td><td><code>enumerate</code></td><td></td></tr>
+<tr><td><code>SelectMany</code></td><td><code>flat_map</code></td><td></td></tr>
+<tr><td><code>SelectMany</code></td><td><code>flatten</code></td><td></td></tr>
+<tr><td><code>SequenceEqual</code></td><td><code>eq</code></td><td></td></tr>
+<tr><td><code>Single</code></td><td><code>find</code></td><td></td></tr>
+<tr><td><code>SingleOrDefault</code></td><td><code>try_find</code></td><td></td></tr>
+<tr><td><code>Skip</code></td><td><code>skip</code></td><td></td></tr>
+<tr><td><code>SkipWhile</code></td><td><code>skip_while</code></td><td></td></tr>
+<tr><td><code>Sum</code></td><td><code>sum</code></td><td></td></tr>
+<tr><td><code>Take</code></td><td><code>take</code></td><td></td></tr>
+<tr><td><code>TakeWhile</code></td><td><code>take_while</code></td><td></td></tr>
+<tr><td><code>ToArray</code></td><td><code>collect</code></td><td>به یادداشت ۲ مراجعه کنید.</td></tr>
+<tr><td><code>ToDictionary</code></td><td><code>collect</code></td><td>به یادداشت ۲ مراجعه کنید.</td></tr>
+<tr><td><code>ToList</code></td><td><code>collect</code></td><td>به یادداشت ۲ مراجعه کنید.</td></tr>
+<tr><td><code>Where</code></td><td><code>filter</code></td><td></td></tr>
+<tr><td><code>Zip</code></td><td><code>zip</code></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li>
+<p>سربار <code>Aggregate</code> که مقدار seed نمی‌پذیرد معادل <code>reduce</code> است، در حالی که سربار <code>Aggregate</code> که مقدار seed می‌پذیرد متناظر با <code>fold</code> است.</p>
+</li>
+<li>
+<p><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.collect"><code>collect</code></a> در Rust عموماً برای هر نوع جمع‌شدنی کار می‌کند، که به‌عنوان <a href="https://doc.rust-lang.org/stable/std/iter/trait.FromIterator.html">نوعی تعریف می‌شود که می‌تواند خود را از یک تکرارگر مقداردهی اولیه کند (به <code>FromIterator</code> نگاه کنید)</a>. <code>collect</code> به یک نوع هدف نیاز دارد که کامپایلر گاهی در استنتاج آن مشکل دارد، بنابراین <em>turbofish</em> (<code>::&lt;&gt;</code>) اغلب همراه با آن استفاده می‌شود، مانند <code>collect::&lt;Vec&lt;_&gt;&gt;()</code>. به همین دلیل <code>collect</code> در کنار تعدادی از متدهای الحاقی LINQ ظاهر می‌شود که یک منبع قابل شمارش/پیمایش‌پذیر را به نمونه‌ای از نوع مجموعه تبدیل می‌کنند.</p>
+</li>
+</ol>
+<p>مثال زیر نشان می‌دهد که تبدیل دنباله‌ها در C# چقدر به انجام همین کار در Rust شبیه است. ابتدا در C#:</p>
+<pre><code class="language-csharp">var result =
+    Enumerable.Range(0, 10)
+              .Where(x =&gt; x % 2 == 0)
+              .SelectMany(x =&gt; Enumerable.Range(0, x))
+              .Aggregate(0, (acc, x) =&gt; acc + x);
+
+Console.WriteLine(result); // 50
+</code></pre>
+<p>و در Rust:</p>
+<pre><code class="language-rust">let result = (0..10)
+    .filter(|x| x % 2 == 0)
+    .flat_map(|x| (0..x))
+    .fold(0, |acc, x| acc + x);
+
+println!("{result}"); // 50</code></pre>
+<h2 id="اجرای-تعویقی-laziness"><a class="header" href="#اجرای-تعویقی-laziness">اجرای تعویقی (Laziness)</a></h2>
+<p>بسیاری از عملگرها در LINQ طوری طراحی شده‌اند که تنبل باشند، به این معنا که تنها زمانی کار انجام می‌دهند که مطلقاً لازم باشد. این امکان را فراهم می‌کند که چندین عملیات/متد بدون ایجاد هیچ عارضه‌ی جانبی ترکیب یا زنجیره شوند. برای مثال، یک عملگر LINQ می‌تواند یک <code>IEnumerable&lt;T&gt;</code> برگرداند که مقداردهی اولیه شده است، اما تا زمانی که پیمایش نشود هیچ آیتمی از <code>T</code> را تولید، محاسبه یا مادی نمی‌کند. گفته می‌شود که این عملگر دارای معناشناسی <em>اجرای تعویقی</em> است. اگر هر <code>T</code> هنگام رسیدن پیمایش به آن محاسبه شود (برخلاف زمانی که پیمایش آغاز می‌شود)، گفته می‌شود که عملگر نتایج را <em>جریان</em> می‌دهد.</p>
+<p>تکرارگرهای Rust همان مفهوم <a href="https://doc.rust-lang.org/std/iter/index.html#laziness"><em>تنبلی</em></a> و جریان‌سازی را دارند.</p>
+<p>در هر دو حالت، این امکان را فراهم می‌کند که <em>دنباله‌های نامتناهی</em> نمایش داده شوند، جایی که دنباله‌ی زیربنایی نامتناهی است اما توسعه‌دهنده تعیین می‌کند دنباله چگونه باید پایان یابد. مثال زیر این را در C# نشان می‌دهد:</p>
+<pre><code class="language-csharp">foreach (var x in InfiniteRange().Take(5))
+    Console.Write($"{x} "); // Prints "0 1 2 3 4"
+
+IEnumerable&lt;int&gt; InfiniteRange()
+{
+    for (var i = 0; ; ++i)
+        yield return i;
+}
+</code></pre>
+<p>Rust همین مفهوم را از طریق بازه‌های نامتناهی پشتیبانی می‌کند:</p>
+<pre><code class="language-rust">// Generators and yield in Rust are unstable at the moment, so
+// instead, this sample uses Range:
+// https://doc.rust-lang.org/std/ops/struct.Range.html
+
+for value in (0..).take(5) {
+    print!("{value} "); // Prints "0 1 2 3 4"
+}</code></pre>
+<h2 id="متدهای-تکرارگر-yield"><a class="header" href="#متدهای-تکرارگر-yield">متدهای تکرارگر (<code>yield</code>)</a></h2>
+<p>C# کلیدواژه‌ی <code>yield</code> را دارد که به توسعه‌دهنده امکان می‌دهد به‌سرعت یک <em>متد تکرارگر</em> بنویسد. نوع بازگشتی یک متد تکرارگر می‌تواند <code>IEnumerable&lt;T&gt;</code> یا <code>IEnumerator&lt;T&gt;</code> باشد. سپس کامپایلر بدنه‌ی متد را به پیاده‌سازی مشخصی از نوع بازگشتی تبدیل می‌کند، به‌جای اینکه توسعه‌دهنده هر بار مجبور باشد یک کلاس کامل بنویسد. <em><a href="https://doc.rust-lang.org/unstable-book/language-features/coroutines.html">کوروتین‌ها</a></em>، آن‌گونه که در Rust نامیده می‌شوند، در زمان نگارش این متن هنوز یک ویژگی ناپایدار به شمار می‌روند.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../environment-and-configuration/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../meta-programming/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../environment-and-configuration/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../meta-programming/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../ferris.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
