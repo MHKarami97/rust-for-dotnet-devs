@@ -1,5 +1,4 @@
 /* Vazirmatn font, applied to the Persian (fa) build only.
- *
  * The font files live in theme/fonts/ and are copied by mdBook into the
  * output's fonts/ directory. mdBook's `{{ resource }}` directive is not
  * usable here: for theme fonts mdBook builds the file name with
