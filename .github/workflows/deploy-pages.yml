@@ -56,9 +56,22 @@ jobs:
       run: mdbook build -d book/fa
     - name: Deploy to GitHub Pages
       run: |
-        git worktree add gh-pages gh-pages
+        set -euo pipefail
+
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+        # Reuse the gh-pages branch when it exists; on the very first run
+        # there is none, so start from an empty tree to keep the branch
+        # free of source files.
+        if git fetch --no-tags origin gh-pages 2>/dev/null; then
+          start_point=FETCH_HEAD
+        else
+          start_point=$(git commit-tree "$(git hash-object -t tree /dev/null)" -m 'Initialize gh-pages')
+        fi
+
+        git worktree add -B gh-pages gh-pages "$start_point"
+
         cd gh-pages
         rm -rf latest
         mkdir latest
@@ -66,5 +79,5 @@ jobs:
         git add .
         if ! git diff --cached --exit-code > /dev/null; then
           git commit -m "Render mdBook for $GITHUB_SHA"
-          git push
+          git push origin gh-pages
         fi
